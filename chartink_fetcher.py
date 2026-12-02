@@ -131,7 +131,7 @@ def poll_chartink():
                 key = (stock, "Aayushi Buy Entry")
                 last_time = last_alerts.get(key)
 
-                if not last_time or now - last_time > timedelta(minutes=10):
+                if not last_time or now - last_time > timedelta(minutes=30):
                     stocks += stock + " , "
                     last_alerts[key] = now  # Update alert time
 
@@ -145,7 +145,7 @@ def poll_chartink():
                 key = (stock, "Aayushi Sell Entry")
                 last_time = last_alerts.get(key)
 
-                if not last_time or now - last_time > timedelta(minutes=10):
+                if not last_time or now - last_time > timedelta(minutes=30):
                     stocks += stock + " , "
                     last_alerts[key] = now  # Update alert time
 
