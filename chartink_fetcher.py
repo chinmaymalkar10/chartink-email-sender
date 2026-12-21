@@ -43,9 +43,9 @@ stocks = [
     "VBL", "VAML", "VEDL", "VMM", "IDEA", "VOLTAS", "WAAREEENER", "WIPRO", "YESBANK", "ZYDUSLIFE",
 ]
 
-condition_sell = "( (  [0] 5 minute adx ( 14 ) >  25 and  [0] 5 minute close >=  800 and  [0] 5 minute close <=  4000 and  [0] 5 minute close <  [0] 5 minute sma ( close,8 ) and  [0] 5 minute close <  1 day ago low and  [-1] 5 minute close >  1 day ago low ) )"
+condition_suda_sell = "( (  [0] 5 minute adx ( 14 ) >  25 and  [0] 5 minute close >=  800 and  [0] 5 minute close <=  4000 and  [0] 5 minute close <  [0] 5 minute sma ( close,8 ) and  [0] 5 minute close <  1 day ago low and  [-1] 5 minute close >  1 day ago low ) )"
 
-condition_buy = "( (  [0] 5 minute adx ( 14 ) >  25 and  [0] 5 minute close >=  800 and  [0] 5 minute close <=  4000 and  [0] 5 minute close >  [0] 5 minute sma ( close,8 ) and  [0] 5 minute close >  1 day ago high and  [-1] 5 minute close <=  1 day ago high ) )"
+condition_suda_buy = "( (  [0] 5 minute adx ( 14 ) >  25 and  [0] 5 minute close >=  800 and  [0] 5 minute close <=  4000 and  [0] 5 minute close >  [0] 5 minute sma ( close,8 ) and  [0] 5 minute close >  1 day ago high and  [-1] 5 minute close <=  1 day ago high ) )"
 
 condition_adx_buy = " ( ( [0] 5 minute adx ( 14 ) > 25 and [0] 5 minute close >= 800 and [0] 5 minute close <= 4000 and [0] 5 minute close > [0] 5 minute sma ( close,8 ) and [0] 5 minute close > [0] 5 minute ema ( [0] 5 minute close , 8 ) and [0] 5 minute close > [0] 5 minute ema ( [0] 5 minute close , 21 ) and [0] 5 minute close > 1 day ago high ) )  "
 
@@ -81,48 +81,47 @@ def poll_chartink():
         end_time = dt_time(hour=12, minute=45)
 
         if start_time <= now.time() <= end_time:
-            # ---- Old Buy / Sell / ADX Buy checks: disabled, kept for reference ----
-            # # ---- Buy Entry Check ----
-            # stocks = ""
-            # buy_stocks = getData(condition_buy)
-            # for stock in buy_stocks:
-            #     key = (stock, "Buy Entry")
-            #     last_time = last_alerts.get(key)
-    
-            #     if not last_time or now - last_time > timedelta(minutes=10):
-            #         stocks += stock + " , "
-            #         last_alerts[key] = now  # Update alert time
-    
-            # if stocks:
-            #     send_notification(stocks.strip(" ,"), "Buy Entry")
-    
-            # # ---- Sell Entry Check ----
-            # stocks = ""
-            # sell_stocks = getData(condition_sell)
-            # for stock in sell_stocks:
-            #     key = (stock, "Sell Entry")
-            #     last_time = last_alerts.get(key)
-    
-            #     if not last_time or now - last_time > timedelta(minutes=10):
-            #         stocks += stock + " , "
-            #         last_alerts[key] = now  # Update alert time
-    
-            # if stocks:
-            #     send_notification(stocks.strip(" ,"), "Sell Entry")
+            # ---- Suda Buy Entry Check ----
+            stocks = ""
+            suda_buy_stocks = getData(condition_suda_buy)
+            for stock in suda_buy_stocks:
+                key = (stock, "Suda Buy Entry")
+                last_time = last_alerts.get(key)
 
-            # # ---- ADX Buy Entry Check ----
-            # stocks = ""
-            # adx_stocks = getData(condition_adx_buy)
-            # for stock in adx_stocks:
-            #     key = (stock, "ADX Buy Entry")
-            #     last_time = last_alerts.get(key)
-    
-            #     if not last_time or last_time.date() < now.date():
-            #         stocks += stock + " , "
-            #         last_alerts[key] = now  # Update alert time
-    
-            # if stocks:
-            #     send_notification(stocks.strip(" ,"), "ADX Buy Entry")
+                if not last_time or now - last_time > timedelta(minutes=30):
+                    stocks += stock + ", "
+                    last_alerts[key] = now  # Update alert time
+
+            if stocks:
+                send_notification(stocks.strip(" ,"), "Suda Buy Entry")
+
+            # ---- Suda Sell Entry Check ----
+            stocks = ""
+            suda_sell_stocks = getData(condition_suda_sell)
+            for stock in suda_sell_stocks:
+                key = (stock, "Suda Sell Entry")
+                last_time = last_alerts.get(key)
+
+                if not last_time or now - last_time > timedelta(minutes=30):
+                    stocks += stock + ", "
+                    last_alerts[key] = now  # Update alert time
+
+            if stocks:
+                send_notification(stocks.strip(" ,"), "Suda Sell Entry")
+
+            # ---- ADX Buy Entry Check ----
+            stocks = ""
+            adx_stocks = getData(condition_adx_buy)
+            for stock in adx_stocks:
+                key = (stock, "ADX Buy Entry")
+                last_time = last_alerts.get(key)
+
+                if not last_time or now - last_time > timedelta(minutes=30):
+                    stocks += stock + ", "
+                    last_alerts[key] = now  # Update alert time
+
+            if stocks:
+                send_notification(stocks.strip(" ,"), "ADX Buy Entry")
 
             # ---- Aayushi Buy Entry Check ----
             stocks = ""
@@ -132,7 +131,7 @@ def poll_chartink():
                 last_time = last_alerts.get(key)
 
                 if not last_time or now - last_time > timedelta(minutes=30):
-                    stocks += stock + " , "
+                    stocks += stock + ", "
                     last_alerts[key] = now  # Update alert time
 
             if stocks:
@@ -146,7 +145,7 @@ def poll_chartink():
                 last_time = last_alerts.get(key)
 
                 if not last_time or now - last_time > timedelta(minutes=30):
-                    stocks += stock + " , "
+                    stocks += stock + ", "
                     last_alerts[key] = now  # Update alert time
 
             if stocks:
