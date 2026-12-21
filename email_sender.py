@@ -40,7 +40,10 @@ def send_notification(stock_name, signal_type):
         
 def send_whatsapp(stock_name, signal_type):
     try:
-        body = f"{signal_type} detected for stock: {stock_name}"
+        # Short message, e.g. "Aayushi Buy: RELIANCE, SBIN" (signal_type minus " Entry").
+        # The log below keeps the full signal_type, which the UI uses to sort alerts.
+        # body = f"{signal_type} detected for stock: {stock_name}"
+        body = f"{signal_type.replace(' Entry', '')}: {stock_name}"
         message = client.messages.create(
                   from_=f'whatsapp:{TWILIO_WHATSAPP_FROM}',
                   body=body,
